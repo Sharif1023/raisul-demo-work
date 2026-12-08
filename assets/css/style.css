@@ -761,3 +761,17 @@
         transform: none;
     }
 }
+
+
+
+/* Reduce Hero Top Spacing */
+.hero {
+    padding-top: 105px;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .hero {
+        padding-top: 98px;
+    }
+}
