@@ -17,7 +17,7 @@
   const validMode = (mode) => mode === 'light' || mode === 'dark';
   const read = (key) => { try { return localStorage.getItem(key); } catch (_) { return null; } };
   const write = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
-  const preference = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+  const preference = null; // Default to Light instead of following the device theme.
   let selectedTheme = hasTheme(read(themeKey)) ? read(themeKey) : 'cobalt';
   let explicitMode = validMode(read(modeKey)) ? read(modeKey) : null;
   let selectedMode = explicitMode || (preference && preference.matches ? 'dark' : 'light');
@@ -584,10 +584,7 @@
           <span class="text-brand">With Results.</span>
         </h2>
 
-        <p class="mt-[16px] text-muted text-[13px] leading-[1.8] max-w-[530px]">
-          Explore real advertising campaign examples,
-          lead generation projects and tracking implementations.
-        </p>
+        
       </div>
 
       <a class="ui-action group/action text-link inline-flex w-fit max-w-full items-center gap-[9px] rounded-full text-brand no-underline font-extrabold text-[12px] leading-[1.5] min-h-[44px] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-[background-color,border-color,box-shadow,transform,filter] duration-300 ease-out active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 mt-[24px] mb-[8px] to600:mt-[8px]" href="#contact"><span class="min-w-0">Discuss a Project</span><span class="action-arrow inline-grid h-[28px] w-[28px] shrink-0 place-items-center rounded-full transition-[background-color,color,transform] duration-300 motion-reduce:transition-none bg-[rgb(var(--tint-rgb))] text-brand ring-1 ring-inset ring-brand/5 group-hover/action:bg-brand group-hover/action:text-on-brand" aria-hidden="true"><svg class="h-[15px] w-[15px] to767:h-[13px] to767:w-[13px] transition-transform duration-300 group-hover/action:translate-x-[1px] group-hover/action:-translate-y-[1px] motion-reduce:transition-none motion-reduce:!transform-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></a>
@@ -973,7 +970,6 @@
     <div class="min-w-0">
       <p class="mb-[5px] text-[9px] font-extrabold uppercase tracking-[0.16em] text-brand">Project enquiry</p>
       <h3 id="consultation-form-title" class="text-[22px] leading-[1.3] [letter-spacing:var(--heading-tracking,-0.035em)] to600:text-[20px] [font-family:var(--heading-font,Manrope,sans-serif)] [font-weight:var(--heading-weight,800)]">Start a conversation</h3>
-      <p class="mt-[7px] text-[12px] leading-[1.6] text-muted">Tell me a little about your business. Fields marked <span class="font-bold text-brand">*</span> are required.</p>
     </div>
   </div>
   <p id="formSummary" role="alert" class="col-span-full rounded-[12px] border border-error-border bg-error-bg px-[13px] py-[11px] text-[13px] leading-[1.5] text-error-text" hidden=""></p>
@@ -1010,7 +1006,6 @@
     <button id="prepareEnquiry" type="submit" class="btn btn-primary ui-action group/action relative inline-flex items-center justify-center min-w-0 rounded-full no-underline font-bold leading-[1.4] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-[background-color,border-color,box-shadow,transform,filter] duration-300 ease-out active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 border border-[rgb(var(--button-border-rgb))] bg-[linear-gradient(135deg,rgb(var(--action-start-rgb))_0%,rgb(var(--action-rgb))_58%,rgb(var(--action-end-rgb))_100%)] text-on-action shadow-[0_8px_20px_rgb(var(--brand-rgb)/0.18),inset_0_1px_0_rgba(255,255,255,0.18)] hover:brightness-[1.06] hover:shadow-[0_12px_26px_rgb(var(--brand-rgb)/0.24),inset_0_1px_0_rgba(255,255,255,0.2)] min-h-[50px] gap-[10px] px-[18px] py-[10px] text-[13px] disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none w-full justify-between text-left">
       <span class="min-w-0">Open Email Draft</span><span class="action-arrow inline-grid h-[28px] w-[28px] shrink-0 place-items-center rounded-full transition-[background-color,color,transform] duration-300 motion-reduce:transition-none bg-white/15 text-white ring-1 ring-inset ring-white/20 group-hover/action:bg-white/25" aria-hidden="true"><svg class="h-[15px] w-[15px] to767:h-[13px] to767:w-[13px] transition-transform duration-300 group-hover/action:translate-x-[1px] group-hover/action:-translate-y-[1px] motion-reduce:transition-none motion-reduce:!transform-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"></path></svg></span>
     </button>
-    <p class="px-[4px] text-center text-[11px] leading-[1.65] text-muted">Your email app will open with these details. Review and send when you’re ready.</p>
   </div>
   <div id="formFeedback" class="col-span-full rounded-[16px] border border-[rgb(var(--success-border-rgb))] bg-[rgb(var(--success-bg-rgb))] p-[16px]" hidden="">
     <div class="flex items-start gap-[9px]">
